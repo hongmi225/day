@@ -148,6 +148,33 @@
       background: var(--sky-soft); color: var(--sky-text); text-decoration: none;
       font-size: 13px; font-weight: 700;
     }
+    .note-block {
+      margin-top: 10px; padding: 13px; border-radius: 14px;
+      background: #FBF6EA; border: 1px solid var(--border);
+    }
+    .note-title {
+      font-size: 12px; font-weight: 800; color: var(--muted); letter-spacing: 0.02em;
+      margin-bottom: 7px;
+    }
+    .note-body { font-size: 12.5px; font-weight: 600; line-height: 1.55; }
+    .eval-stat {
+      font-size: 20px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 5px;
+    }
+    .eval-stat span { font-size: 12px; font-weight: 700; color: var(--green); }
+    .note-block.suggest { background: var(--sky-soft); border-color: #CFE4F8; }
+    .note-block.suggest .note-title { color: var(--sky-text); }
+    .suggest-item { display: flex; gap: 8px; margin-top: 9px; }
+    .suggest-item:first-of-type { margin-top: 0; }
+    .suggest-num {
+      flex: 0 0 auto; width: 18px; height: 18px; border-radius: 6px; margin-top: 1px;
+      background: #2C2722; color: #FFFDF9; font-size: 11px; font-weight: 800;
+      display: grid; place-items: center;
+    }
+    .suggest-item b { font-size: 13px; font-weight: 800; }
+    .suggest-item .sub {
+      display: block; margin-top: 2px; font-size: 12px; font-weight: 600;
+      color: var(--muted); line-height: 1.5;
+    }
     .footer {
       text-align: center; font-size: 11px; color: var(--muted); padding: 6px 0 4px;
     }
@@ -164,7 +191,7 @@
           <div class="brand-sub">피클 비서실 · 4개 파트 가동 중</div>
         </div>
       </div>
-      <div class="snap-pill">11.29 23:05 마감</div>
+      <div class="snap-pill">11.29 23:32 업데이트</div>
     </header>
 
     <nav class="tabs" id="tabs">
@@ -203,7 +230,7 @@
     <section id="details"></section>
 
     <footer class="footer">
-      2026.11.29 (일) 23:05 마감 · <a href="https://developer.apple.com/weatherkit/data-source-attribution/" target="_blank" rel="noopener"> Weather</a> · <a href="https://www.airkorea.or.kr/" target="_blank" rel="noopener">AirKorea</a>
+      2026.11.29 (일) 23:32 업데이트 · <a href="https://developer.apple.com/weatherkit/data-source-attribution/" target="_blank" rel="noopener"> Weather</a> · <a href="https://www.airkorea.or.kr/" target="_blank" rel="noopener">AirKorea</a>
     </footer>
   </div>
 
@@ -236,10 +263,26 @@
         title: "📝 네이버 블로그 · 콩미월드",
         badge: ddayText,
         rows: [
-          ["오늘 방문자 (23:05 마감)", "87명 (최근 5일: 67→67→78→49→87)"],
+          ["오늘 방문자 (23:32 기준)", "89명 · 5일 최고 (67→67→78→49→89)"],
           ["오늘 발행 (이웃 120)", "클로드 웹앱 에러 해결 · 로이대전 직관 사진"],
           ["공개 반응 (23:05 기준)", "클로드 글 공감 3 · 댓글 2 / 로이대전 공감 3"],
           ["재검수 목표", "2027-01-02 (금) 10:00 알림 예약"]
+        ],
+        notes: [
+          {
+            type: "eval",
+            title: "🔎 피클의 블로그 평가",
+            stat: "오늘 89명 <span>5일 중 최고치 경신</span>",
+            body: "주말 약점이던 토요일(49명)을 일요일 로이대전 직관 글이 메웠고, 평일은 시간외근무·GAS 업무 키워드가 기본 유입을 받쳐줌. AI 브리핑 인용 642회(사흘 새 +118)로 검색 노출도 탄력 붙은 상태."
+          },
+          {
+            type: "suggest",
+            title: "✍️ 다음 포스팅 제안",
+            items: [
+              ["가요제 심사 웹앱 제작기", "실시간 점수 집계·모바일 심사표 화면 중심. 독서 기록·행사 신청 앱과 달리 '여러 명이 동시에 쓰는 앱' 앵글."],
+              ["사회복지사 실무 팁 2탄", "시간외근무 계산기 유입에 이어 연차·보수교육·행정 팁. 현장 실무자 검색량이 큰 키워드."]
+            ]
+          }
         ],
         link: { label: "콩미월드 블로그 열기 ↗", url: "https://m.blog.naver.com/53278i" }
       },
@@ -266,11 +309,26 @@
     const detailsEl = document.getElementById("details");
     const tabsEl = document.getElementById("tabs");
 
+    function renderNote(n) {
+      const head = `<div class="note-title">${n.title}</div>`;
+      if (n.type === "suggest") {
+        const items = n.items.map(([t, d], i) => `
+          <div class="suggest-item">
+            <span class="suggest-num">${i + 1}</span>
+            <div><b>${t}</b><span class="sub">${d}</span></div>
+          </div>`).join("");
+        return `<div class="note-block suggest">${head}${items}</div>`;
+      }
+      const statHtml = n.stat ? `<div class="eval-stat">${n.stat}</div>` : "";
+      return `<div class="note-block eval">${head}${statHtml}<div class="note-body">${n.body}</div></div>`;
+    }
+
     function renderCard(key) {
       const z = ZONES[key];
       const rowsHtml = z.rows.map(([k, v, cls]) => `
         <div class="row${cls ? " " + cls : ""}"><span class="row-k">${k}</span><span class="row-v">${v}</span></div>
       `).join("");
+      const notesHtml = z.notes ? z.notes.map(renderNote).join("") : "";
       const linkHtml = z.link ? `<a class="btn-link" href="${z.link.url}" target="_blank" rel="noopener">${z.link.label}</a>` : "";
       return `
         <article class="detail-card">
@@ -279,6 +337,7 @@
             <span class="badge">${z.badge}</span>
           </div>
           <div class="kv">${rowsHtml}</div>
+          ${notesHtml}
           ${linkHtml}
         </article>
       `;
