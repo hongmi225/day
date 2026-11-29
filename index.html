@@ -7,6 +7,9 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="hongmi" />
   <meta name="theme-color" content="#F7F3EC" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
   <title>hongmi · 피클 비서실</title>
   <style>
     :root {
@@ -51,6 +54,31 @@
       background: var(--card); border: 1px solid var(--border);
       padding: 6px 10px; border-radius: 999px; white-space: nowrap;
     }
+    .top-actions {
+      display: flex; flex-direction: column; align-items: flex-end; gap: 6px;
+      flex-shrink: 0;
+    }
+    .refresh-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+      font-family: inherit;
+      font-size: 11px; font-weight: 800; letter-spacing: -0.01em;
+      color: var(--sky-text);
+      background: var(--sky-soft); border: 1px solid #CFE5F8;
+      padding: 6px 11px; min-height: 30px; border-radius: 999px;
+      white-space: nowrap; cursor: pointer;
+      -webkit-appearance: none; appearance: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: background .18s ease, transform .12s ease, box-shadow .18s ease;
+    }
+    .refresh-btn:active {
+      background: #D9EBFB; transform: scale(0.96);
+      box-shadow: 0 2px 8px rgba(75, 150, 219, 0.18);
+    }
+    .refresh-btn .ico {
+      font-size: 13px; line-height: 1; display: inline-block;
+    }
+    .refresh-btn.is-loading .ico { animation: spin .7s linear infinite; }
+    @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
     .tabs {
       display: flex; gap: 7px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px;
       scrollbar-width: none;
@@ -191,7 +219,12 @@
           <div class="brand-sub">피클 비서실 · 4개 파트 가동 중</div>
         </div>
       </div>
-      <div class="snap-pill">11.29 23:32 업데이트</div>
+      <div class="top-actions">
+        <div class="snap-pill">11.29 23:32 업데이트</div>
+        <button class="refresh-btn" type="button" onclick="refreshDashboard()" aria-label="최신 내용으로 새로고침">
+          <span class="ico" aria-hidden="true">↻</span> 새로고침
+        </button>
+      </div>
     </header>
 
     <nav class="tabs" id="tabs">
@@ -235,6 +268,15 @@
   </div>
 
   <script>
+    // ↻ 새로고침: iOS 홈 화면 웹앱(standalone)에서도 캐시를 우회해 서버의 최신 파일을 다시 받아온다.
+    function refreshDashboard() {
+      const btn = document.querySelector(".refresh-btn");
+      if (btn) btn.classList.add("is-loading");
+      window.setTimeout(function () {
+        location.replace(location.pathname + "?v=" + Date.now());
+      }, 120);
+    }
+
     function getAdpostDday() {
       const now = new Date();
       const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
