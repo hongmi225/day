@@ -164,7 +164,7 @@
           <div class="brand-sub">피클 비서실 · 4개 파트 가동 중</div>
         </div>
       </div>
-      <div class="snap-pill">11.29 21:30 기준</div>
+      <div class="snap-pill">11.29 23:05 마감</div>
     </header>
 
     <nav class="tabs" id="tabs">
@@ -177,7 +177,7 @@
 
     <section class="hero">
       <div class="eyebrow">EVENING BRIEFING</div>
-      <h1>콩님, 일요일 저녁도 차분히 정리해 뒀어요</h1>
+      <h1>콩님, 일요일 하루 마감까지 정리해 뒀어요</h1>
       <p>방 안의 핀을 누르면 내일 출근 준비와 블로그 반응이 바로 열려요.</p>
       <div class="chips">
         <span class="chip"><span class="dot dot-sky"></span>지금 5℃ · 미세먼지 좋음</span>
@@ -203,7 +203,7 @@
     <section id="details"></section>
 
     <footer class="footer">
-      2026.11.29 21:30 기준 · <a href="https://developer.apple.com/weatherkit/data-source-attribution/" target="_blank" rel="noopener"> Weather</a> · <a href="https://www.airkorea.or.kr/" target="_blank" rel="noopener">AirKorea</a>
+      2026.11.29 (일) 23:05 마감 · <a href="https://developer.apple.com/weatherkit/data-source-attribution/" target="_blank" rel="noopener"> Weather</a> · <a href="https://www.airkorea.or.kr/" target="_blank" rel="noopener">AirKorea</a>
     </footer>
   </div>
 
@@ -223,12 +223,12 @@
 
     const ZONES = {
       briefing: {
-        title: "☀️ 오늘 저녁 & 내일 출근 날씨",
+        title: "☀️ 오늘 밤 & 내일 출근 날씨",
         badge: "구포·금곡동",
         rows: [
-          ["지금 밤 (21:30)", "맑음 · 5℃ (체감 3℃) · 미세먼지 좋음"],
-          ["내일 출근 (11/30 월)", "대체로 맑음 · 5℃ ~ 16℃ (일교차 11℃)"],
-          ["옷차림 추천", "아침(6~7℃)엔 코트나 패딩, 안에는 가디건·니트처럼 벗기 편한 겹쳐 입기. 낮 16℃까지 오르니 목도리는 선택", "advice"],
+          ["지금 밤 (23:05)", "맑음 · 5℃ (체감 4℃) · 미세·초미세먼지 좋음"],
+          ["내일 출근 (11/30 월)", "대체로 맑음 · 아침 4~6℃ → 낮 16℃ (강수 0%)"],
+          ["옷차림 추천", "아침(4~6℃)엔 코트나 패딩, 안에는 가디건·니트처럼 벗기 편한 겹쳐 입기. 낮 16℃까지 오르니 목도리는 선택. 금곡동 출근길은 구포보다 1~2℃ 낮아요", "advice"],
           ["정기 브리핑", "평일 06:40 · 주말 07:25"]
         ]
       },
@@ -236,9 +236,9 @@
         title: "📝 네이버 블로그 · 콩미월드",
         badge: ddayText,
         rows: [
-          ["오늘 방문자 (21:30)", "78명 (최근 5일: 67→67→78→49→78)"],
+          ["오늘 방문자 (23:05 마감)", "87명 (최근 5일: 67→67→78→49→87)"],
           ["오늘 발행 (이웃 120)", "클로드 웹앱 에러 해결 · 로이대전 직관 사진"],
-          ["공개 반응 (방금 기준)", "클로드 글 공감 3 · 댓글 2 / 로이대전 공감 3"],
+          ["공개 반응 (23:05 기준)", "클로드 글 공감 3 · 댓글 2 / 로이대전 공감 3"],
           ["재검수 목표", "2027-01-02 (금) 10:00 알림 예약"]
         ],
         link: { label: "콩미월드 블로그 열기 ↗", url: "https://m.blog.naver.com/53278i" }
@@ -247,7 +247,8 @@
         title: "👟 걸음 수 관리",
         badge: "목표 8,000보",
         rows: [
-          ["오늘 (21:30 기준)", "2,064보 · 약 1.5km (일요일 휴식 모드)"],
+          ["오늘 (21:30 마지막 확인)", "2,064보 · 약 1.5km (일요일 휴식 모드)"],
+          ["마감 점검 (23:05)", "앱 미연결로 21:30 확인치 기준 · 앱을 열면 최종치 확인"],
           ["정기 체크", "매일 17:30 가이드 · 23:00 최종 확인"],
           ["평일 퇴근 노선", "15·59번 (벽산아파트 → 구포역)"]
         ]
